@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Expense Tracker</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="app.js" defer></script>
+</head>
+
+<body>
+
+<div class="container">
+
+  <button class="dark-btn" onclick="toggleDark()">🌙</button>
+
+  <h2>💰 Expense Tracker</h2>
+
+  <div class="form">
+    <input id="nama" placeholder="Nama pengeluaran">
+    <input id="nominal" placeholder="Nominal">
+    <input id="tanggal" type="date">
+
+  <select id="kategori">
+    <option value="">Pilih Kategori</option>
+    <option value="🍜 Makan">🍜 Makan</option>
+    <option value="🚗 Transportasi">🚗 Transportasi</option>
+    <option value="🛍️ Belanja">🛍️ Belanja</option>
+    <option value="🏠 Kebutuhan Harian">🏠 Kebutuhan Harian</option>
+    <option value="🎉 Hiburan">🎉 Hiburan</option>
+    <option value="➕ Lainnya">➕ Lainnya</option>
+</select>
+
+<button onclick="tambahData()">Tambah</button>
+</div>
+
+  <select id="filterKategori" onchange="tampilkanData()">
+    <option value="all">Semua</option>
+    <option value="🍜 Makan">🍜 Makan</option>
+    <option value="🚗 Transportasi">🚗 Transportasi</option>
+    <option value="🛍️ Belanja">🛍️ Belanja</option>
+    <option value="🏠 Kebutuhan Harian">🏠 Kebutuhan Harian</option>
+    <option value="🎉 Hiburan">🎉 Hiburan</option>
+    <option value="➕ Lainnya">➕ Lainnya</option>
+</select>
+
+  <div class="summary">
+    <div class="card">
+      <p>Belum</p>
+      <h3 id="totalBelum">Rp 0</h3>
+    </div>
+
+    <div class="card">
+      <p>Sudah</p>
+      <h3 id="totalSelesai">Rp 0</h3>
+    </div>
+
+    <div class="card">
+      <p>Total</p>
+      <h3 id="totalSemua">Rp 0</h3>
+    </div>
+  </div>
+
+  <canvas id="chartPie"></canvas>
+  <canvas id="chartBar"></canvas>
+
+  <div class="list-title">🕒 Belum Dibayar</div>
+  <ul id="listBelum"></ul>
+
+  <div class="list-title">✅ Sudah Dibayar</div>
+  <ul id="listSelesai"></ul>
+
+  <button class="reset-btn" onclick="resetData()">🗑️ Reset Semua Data</button>
+
+  <div id="toast"></div>
+
+</div>
+
+</body>
+</html>
